@@ -34,3 +34,6 @@ Thumbs.db
 app_before_*.py
 backend_backup.py
 market_data_backup.py
+
+app_backup.py
+backup_original/
