@@ -2634,21 +2634,34 @@ def show_ai_predictions():
         st.error(f"Unable to load data: {error}")
         return
 
+    is_indian_stock = symbol.endswith(".NS")
+
     timezone = (
         "Asia/Kolkata"
-        if symbol.endswith(".NS")
+        if is_indian_stock
         else "America/New_York"
     )
 
+    now = pd.Timestamp.now(tz=timezone)
+
     today = (
-        pd.Timestamp.now(tz=timezone)
-        .tz_localize(None)
-        .normalize()
+        now.tz_localize(None).normalize()
     )
 
-    training = training[
-        training["Date"] < today
-    ].reset_index(drop=True)
+    include_today = (
+        is_indian_stock
+        and now.weekday() < 5
+        and now.hour >= 16
+    )
+
+    if include_today:
+        training = training[
+            training["Date"] <= today
+        ].reset_index(drop=True)
+    else:
+        training = training[
+            training["Date"] < today
+        ].reset_index(drop=True)
 
     if len(training) < 150:
         st.warning("Not enough historical data.")
@@ -2676,8 +2689,10 @@ def show_ai_predictions():
 
     st.caption(
         "Uses up to five years of historical data. "
-        "The current trading date is excluded "
-        "to avoid incomplete prices."
+        "Indian stock data for today is included "
+        "after 4 PM IST when available. "
+        "Current-day commodity data is excluded "
+        "to avoid incomplete trading records."
     )
 
     st.divider()
