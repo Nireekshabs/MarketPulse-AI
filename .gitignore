@@ -1,0 +1,36 @@
+﻿# Virtual environments
+.venv/
+venv/
+env/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local model artifacts
+*.h5
+*.keras
+*.pkl
+*.joblib
+
+# Previous backup files
+app_before_*.py
+backend_backup.py
+market_data_backup.py

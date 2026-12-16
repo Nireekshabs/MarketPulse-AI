@@ -1,0 +1,13 @@
+pandas>=2.1,<4
+numpy>=1.26,<3
+scikit-learn>=1.4
+matplotlib>=3.8
+plotly>=5.20
+streamlit>=1.38
+tensorflow>=2.16
+arch>=7.0
+joblib>=1.4
+fastapi
+uvicorn
+requests
+yfinance==1.8.0

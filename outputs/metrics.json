@@ -1,0 +1,24 @@
+{
+  "LSTM": {
+    "MAE": 23.9553,
+    "RMSE": 40.4259,
+    "Direction_Accuracy": 0.4959
+  },
+  "Naive": {
+    "MAE": 7.1217,
+    "RMSE": 11.511,
+    "Direction_Accuracy": 0.4756
+  },
+  "LinearRegression": {
+    "MAE": 7.1706,
+    "RMSE": 11.4922,
+    "Direction_Accuracy": 0.5061
+  },
+  "RandomForest": {
+    "Next_Day_Direction_Accuracy": 0.498
+  },
+  "GARCH": {
+    "Forecast_Points": 99,
+    "Note": "Expanding-window one-day forecasts, sampled every 5 trading days; no full volatility accuracy score yet"
+  }
+}
