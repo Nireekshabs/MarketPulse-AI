@@ -684,8 +684,8 @@ page = st.sidebar.radio(
         "Dashboard",
         "Market Analysis",
         "AI Predictions",
-        "History"
-    ],
+        "History",
+        "AI Chatbot",],
     label_visibility="collapsed"
 )
 
@@ -792,6 +792,7 @@ st.sidebar.caption(
 # ==================================================
 
 page_titles = {
+    "AI Chatbot": "MarketPulse AI Assistant",
 
     "Dashboard": "Market Overview",
 
@@ -804,6 +805,7 @@ page_titles = {
 
 
 page_descriptions = {
+    "AI Chatbot": "Intelligent financial and market analytics assistant",
 
     "Dashboard":
         "Explore market prices, trends and financial insights.",
@@ -2845,6 +2847,11 @@ elif page == "AI Predictions":
 elif page == "History":
 
     show_history()
+
+elif page == "AI Chatbot":
+    from chatbot import show_chatbot
+    show_chatbot(API_BASE, symbol, name)
+
 
 
 # ==================================================

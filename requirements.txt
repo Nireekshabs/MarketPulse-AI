@@ -11,3 +11,4 @@ fastapi
 uvicorn
 requests
 yfinance==1.8.0
+google-genai==3.11.1
